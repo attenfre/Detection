@@ -1,0 +1,31 @@
+experiment:
+  name: glia_transformer_net
+  seed: 42
+data:
+  train_images: E:/astrocytes/glia_detection_code/glia_detection/data/ALDH1L1/train
+  val_images: E:/astrocytes/glia_detection_code/glia_detection/data/ALDH1L1/val
+  test_images: E:/astrocytes/glia_detection_code/glia_detection/data/ALDH1L1/test_03557
+  train_json: E:/astrocytes/glia_detection_code/glia_detection/data/train_coco.json
+  val_json: E:/astrocytes/glia_detection_code/glia_detection/data/val_coco.json
+  test_json: E:/astrocytes/glia_detection_code/glia_detection/data/ALDH1L1/test_03557_consensus.json
+  img_size: 512
+training:
+  epochs: 50
+  batch_size: 4
+  num_workers: 4
+  learning_rate: 0.0002
+  weight_decay: 1e-4
+  early_stop_patience: 15
+  freeze_backbone_epochs: 5
+model:
+  backbone: resnet50
+  transformer:
+    num_layers: 6
+    num_heads: 8
+    embed_dim: 512
+    mlp_ratio: 4.0
+    dropout: 0.1
+  dropout: 0.1
+logging:
+  out_dir: runs
+  save_best_only: true
